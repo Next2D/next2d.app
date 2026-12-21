@@ -59,6 +59,7 @@ const T = {
     appStoreAlt: 'App Storeでダウンロード',
     steamAlt: 'Steamで入手',
     footerLink: 'https://next2d.app/ja/',
+    privacyLabel: 'プライバシーポリシー',
     howToPlay: {
       heading: 'あそびかた',
       sub: '操作はとってもシンプル。スライムを選んで、式を選ぶだけです。',
@@ -177,6 +178,7 @@ const T = {
     appStoreAlt: 'Download on the App Store',
     steamAlt: 'Get it on Steam',
     footerLink: 'https://next2d.app/en/',
+    privacyLabel: 'Privacy Policy',
     howToPlay: {
       heading: 'How to Play',
       sub: 'Super simple: pick your slimes, then pick an equation.',
@@ -295,6 +297,7 @@ const T = {
     appStoreAlt: '在 App Store 下载',
     steamAlt: '在 Steam 上获取',
     footerLink: 'https://next2d.app/cn/',
+    privacyLabel: '隐私政策',
     howToPlay: {
       heading: '玩法介绍',
       sub: '操作非常简单:选史莱姆,再选算式。',
@@ -1186,6 +1189,7 @@ function waveDivider(fill) {
   <footer class="site-footer">
     <div class="container">
       <p>{t.footerPowered} <a href={t.footerLink}>Next2D</a></p>
+      <p><a href={`/games/privacy/${lang === 'ja' ? 'ja' : 'en'}/`}>{t.privacyLabel}</a></p>
       <p class="copyright">&copy; 2026 SlimeTenPuzzle</p>
     </div>
   </footer>

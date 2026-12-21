@@ -1,0 +1,111 @@
+---
+/**
+ * ゲーム共通プライバシーポリシー 言語振り分けページ
+ *
+ * ストアやゲーム内からはこのURL(/games/privacy/)へリンクする。
+ * 日本からのアクセスだけ ja 版、それ以外は en 版へ送る。
+ * 静的ページではアクセス元の国を取得できないため、端末のタイムゾーン(Asia/Tokyo)で判定する。
+ * JS無効環境は en 版へ送る。
+ */
+
+const HUB_URL = 'https://next2d.app/games/privacy/';
+/** リダイレクト先(meta refresh / location.replace)はローカルプレビューやAmplifyのブランチプレビューでも
+ *  同一ホスト内で完結するよう相対パスを使う。hreflang/canonical/og:urlはSEO用途のため絶対URL(HUB_URL)のまま。 */
+const REL_BASE = '/games/privacy/';
+const TITLE = 'Games Privacy Policy | Next2D Games';
+const DESCRIPTION = 'ゲームのプライバシーポリシー / Games Privacy Policy';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width,initial-scale=1" name="viewport">
+  <title>{TITLE}</title>
+  <meta name="description" content={DESCRIPTION}>
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#EAF7FF">
+
+  <!-- SEO: Canonical URL(このページ自体がx-defaultの受け皿) -->
+  <link rel="canonical" href={HUB_URL}>
+
+  <!-- SEO: hreflang(2言語 + x-default) -->
+  <link rel="alternate" hreflang="ja" href={`${HUB_URL}ja/`}>
+  <link rel="alternate" hreflang="en" href={`${HUB_URL}en/`}>
+  <link rel="alternate" hreflang="x-default" href={HUB_URL}>
+
+  <!-- Facebook / OGP -->
+  <meta property="og:title" content={TITLE}>
+  <meta property="og:description" content={DESCRIPTION}>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={HUB_URL}>
+  <meta property="og:site_name" content="Next2D">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content={TITLE}>
+  <meta name="twitter:description" content={DESCRIPTION}>
+
+  <!-- Favicons -->
+  <link href="/assets/img/favicon.png" rel="icon">
+  <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- フォールバック: JS無効環境は1秒後にen版へ -->
+  <meta http-equiv="refresh" content={`1;url=${REL_BASE}en/`}>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: #EAF7FF;
+      color: #1E3A5F;
+    }
+
+    .redirect-box {
+      text-align: center;
+      padding: 32px;
+    }
+
+    .redirect-links {
+      margin-top: 16px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .redirect-links a {
+      color: #1E3A5F;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+  </style>
+
+  <script is:inline define:vars={{ relBase: REL_BASE }}>
+    (function () {
+      var lang = 'en';
+      try {
+        if (Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Tokyo') {
+          lang = 'ja';
+        }
+      } catch (e) { /* 判定できない場合は en 版 */ }
+      location.replace(relBase + lang + '/');
+    })();
+  </script>
+</head>
+<body>
+  <div class="redirect-box">
+    <p>Games Privacy Policy</p>
+    <noscript>
+      <div class="redirect-links">
+        <a href="/games/privacy/ja/">日本語</a>
+        <a href="/games/privacy/en/">English</a>
+      </div>
+    </noscript>
+  </div>
+</body>
+</html>

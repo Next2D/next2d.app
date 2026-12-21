@@ -1,0 +1,152 @@
+---
+/**
+ * Next2D のゲーム共通プライバシーポリシー(日本語・英語)
+ *
+ * App Store / Google Play / Steam などのストアとゲーム内からリンクするページ。
+ * 子どもも閲覧するため、公式サイトの共有レイアウト(Google Analytics / AdSense を含む)は
+ * 使わず、CSSだけを流用している。ヘッダーとフッターも置かない。解析・広告タグをこのページに追加しないこと。
+ *
+ * 全ゲーム共通の内容なので、特定のゲーム名は書かない。共通方針と異なるデータの扱い
+ * (広告、課金、オンライン機能、解析SDKなど)があるゲームを出すときは、公開前に本文を見直すこと。
+ */
+
+export function getStaticPaths() {
+  return ['ja', 'en'].map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+
+const HUB_URL = 'https://next2d.app/games/privacy/';
+const EMAIL = 'developer@next2d.app';
+const HTML_LANG = { ja: 'ja', en: 'en' };
+const LANG_NAMES = { ja: '日本語', en: 'English' };
+
+const T = {
+  ja: {
+    title: 'ゲームのプライバシーポリシー',
+    description: 'Next2D が提供するゲームに共通のプライバシーポリシーです。',
+    updated: '最終更新日: 2026年12月22日',
+    summary: 'Next2D のゲームは、個人情報を収集しません。設定やスコアは、お使いの端末の中にだけ保存します。',
+    sections: [
+      { h: '対象', p: ['本ポリシーは、Next2D（以下「当方」）が提供するすべてのゲームに適用されます。iOS、Android、Windows、macOS、Linux、家庭用ゲーム機など、どのプラットフォームで提供するゲームも対象です。', 'ウェブサイト next2d.app には、別のプライバシーポリシーが適用されます。'] },
+      { h: '収集する情報', p: ['当方は、ゲームを通じて個人情報や端末の情報を収集しません。ゲームから当方や第三者のサーバーへ、利用者のデータを送信することもありません。', 'ゲームには、次のものは含まれていません。'], ul: ['アカウント登録、ログイン', '広告、広告 ID の利用', 'アクセス解析や行動追跡のための仕組み', '位置情報、カメラ、マイク、連絡先、写真へのアクセス'] },
+      { h: '端末内に保存する情報', p: ['ゲームを続けて遊べるように、音量などの設定、ハイスコア、進行状況などを端末の中に保存します。当方がこの情報を見ることはできません。', '端末のバックアップ機能（iCloud や Google のバックアップなど）を有効にしている場合、この情報が利用者自身のバックアップに含まれることがあります。'] },
+      { h: '第三者への提供', p: ['当方は利用者のデータを収集しないため、第三者への提供、共有、販売も行いません。'] },
+      { h: 'ストアが取り扱う情報', p: ['App Store、Google Play、Steam などのストアは、購入、ダウンロード、不具合の報告などに関する情報を、それぞれのプライバシーポリシーに基づいて取り扱います。当方がストアから受け取ることがあるのは、販売数や不具合の統計など、個人を特定しない情報です。'] },
+      { h: 'データの保護、保存期間、削除', p: ['設定やスコアは、利用者が削除するまで端末の中に残ります。ゲームをアンインストールするか、端末の設定でゲームのデータを消去すると削除できます。バックアップに含まれるデータは、バックアップの設定から削除してください。', '当方のサーバーには利用者のデータがないため、当方に削除を依頼していただく必要はありません。'] },
+      { h: 'お子さまのプライバシー', p: ['ゲームは、13歳未満のお子さまも含めて、どなたでも遊んでいただけます。年齢にかかわらず、個人情報を収集しません。'] },
+      { h: 'お問い合わせで受け取る情報', p: ['メールでお問い合わせいただいた場合は、メールアドレスと内容を、返信と対応のためだけに使います。対応に必要な期間が過ぎたら削除します。削除を希望される場合は、下記までご連絡ください。'] },
+      { h: '本ポリシーの変更', p: ['ゲームの追加や機能の変更に合わせて、本ポリシーを更新することがあります。データの扱いを変えるときは、変更を反映する前にこのページを更新し、最終更新日を改めます。'] }
+    ],
+    contactTitle: 'お問い合わせ', contact: '本ポリシーに関するご質問は、以下までご連絡ください。'
+  },
+  en: {
+    title: 'Games Privacy Policy',
+    description: 'The privacy policy that applies to all games provided by Next2D.',
+    updated: 'Last updated: December 22, 2026',
+    summary: 'Next2D games do not collect personal information. Settings and scores are stored only on your device.',
+    sections: [
+      { h: 'Scope', p: ['This policy applies to all games provided by Next2D ("we"). It covers every platform on which they are offered, including iOS, Android, Windows, macOS, Linux, and game consoles.', 'A separate privacy policy applies to the next2d.app website.'] },
+      { h: 'Information We Collect', p: ['We do not collect personal information or device information through our games. The games do not send your data to us or to any third-party server.', 'Our games do not include:'], ul: ['Account registration or sign-in', 'Advertising or use of an advertising ID', 'Analytics or behavior tracking', 'Access to your location, camera, microphone, contacts, or photos'] },
+      { h: 'Information Stored on Your Device', p: ['So that you can continue playing, the games store data such as sound and other settings, high scores, and progress on your device. We cannot see this data.', 'If you have turned on a device backup feature, such as iCloud or Google backup, this data may be included in your own backup.'] },
+      { h: 'Sharing with Third Parties', p: ['Because we do not collect your data, we do not share, disclose, or sell it.'] },
+      { h: 'Information Handled by Stores', p: ['Stores such as the App Store, Google Play, and Steam handle information about purchases, downloads, and crash reports under their own privacy policies. What we may receive from them is information that does not identify you, such as sales figures and crash statistics.'] },
+      { h: 'Data Security, Retention, and Deletion', p: ['Settings and scores stay on your device until you delete them. You can delete them by uninstalling the game or clearing its data in your device settings. To delete data included in a backup, use your backup settings.', 'We hold no player data on our servers, so there is no need to ask us to delete it.'] },
+      { h: "Children's Privacy", p: ['Our games can be played by anyone, including children under 13. We do not collect personal information from players of any age.'] },
+      { h: 'Information You Send Us', p: ['If you contact us by email, we use your email address and message only to reply and resolve your inquiry, and delete them when they are no longer needed for that purpose. You can ask us to delete them at the address below.'] },
+      { h: 'Changes to This Policy', p: ['We may update this policy when we add games or change features. If we change how data is handled, we will update this page and its date before the change takes effect.'] }
+    ],
+    contactTitle: 'Contact Us', contact: 'If you have any questions about this policy, please contact us at:'
+  }
+};
+
+const t = T[lang];
+const pageTitle = `${t.title} | Next2D Games`;
+const canonical = `${HUB_URL}${lang}/`;
+---
+
+<!DOCTYPE html>
+<html lang={HTML_LANG[lang]}>
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width,initial-scale=1" name="viewport">
+  <title>{pageTitle}</title>
+  <meta name="description" content={t.description}>
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href={canonical}>
+  <link rel="alternate" hreflang="ja" href={`${HUB_URL}ja/`}>
+  <link rel="alternate" hreflang="en" href={`${HUB_URL}en/`}>
+  <link rel="alternate" hreflang="x-default" href={HUB_URL}>
+  <meta property="og:title" content={pageTitle}>
+  <meta property="og:description" content={t.description}>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={canonical}>
+  <meta property="og:site_name" content="Next2D">
+  <link href="/assets/img/favicon.png" rel="icon">
+  <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- 公式サイトと同じCSS(広告・解析タグは読み込まない) -->
+  <link href="/assets/css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="/assets/css/main.css" rel="stylesheet">
+
+  <style>
+    /* 固定ヘッダーがないため、ヘッダー分の余白をなくす */
+    .breadcrumbs { margin-top: 0; }
+
+    .breadcrumbs h1 {
+      color: #000;
+      font-size: 24px;
+      font-weight: 300;
+    }
+
+    .padd-section { padding-top: 40px; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="breadcrumbs">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <h1>{t.title}</h1>
+          <ol aria-label="Language">
+            {Object.entries(LANG_NAMES).map(([code, name]) => (
+              <li>
+                {code === lang
+                  ? <span aria-current="page">{name}</span>
+                  : <a href={`/games/privacy/${code}/`} hreflang={HTML_LANG[code]} lang={HTML_LANG[code]}>{name}</a>}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="padd-section">
+      <div class="container">
+        <div class="row">
+
+          <div class="col-md-8 offset-md-2">
+            <p>{t.updated}</p>
+            <p><strong>{t.summary}</strong></p>
+          </div>
+
+          {t.sections.map((section) => (
+            <div class="col-md-8 offset-md-2">
+              <h2 class="h3">{section.h}</h2>
+              {section.p.map((text) => <p>{text}</p>)}
+              {section.ul && <ul>{section.ul.map((item) => <li>{item}</li>)}</ul>}
+            </div>
+          ))}
+
+          <div class="col-md-8 offset-md-2">
+            <h2 class="h3">{t.contactTitle}</h2>
+            <p>{t.contact}</p>
+            <p>Next2D<br><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

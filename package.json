@@ -2,7 +2,7 @@
   "name": "next2d-web-site",
   "type": "module",
   "description": "Next2D project provides a WebGL/WebGPU 2D rendering engine, animation tools for creating animations, and a framework to support team development.",
-  "version": "2.1.5",
+  "version": "2.1.6",
   "author": "Toshiyuki Ienaga<ienaga@next2d.app>",
   "license": "Next2D",
   "scripts": {
